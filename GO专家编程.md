@@ -129,3 +129,4 @@ func GetStringBySlice(s []byte) string {
 * 有nil需求
 ## 常见控制结构
 ### defer
+> defer在有返回值函数中，执行顺序是：设置返回值到返回函数—>执行defer—>ret
