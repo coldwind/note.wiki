@@ -87,3 +87,11 @@ st := reflect.TypeOf(p)
 field := st.Field(0)
 field.Tag.Get("key1")
 ```
+### iota
+> iota代表了const声明块的行索引（下标从0开始）
+```
+const (
+    bit0, mask0 = 1 << iota, 1<<iota - 1 //const声明第0行，即iota==0
+    bit1, mask1 //const声明第1行，即iota==1, 表达式继承上面的语句
+    _, _ //const声明第2行，即iota==2
+```
