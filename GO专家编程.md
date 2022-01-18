@@ -127,3 +127,5 @@ func GetStringBySlice(s []byte) string {
 * 需要切片操作
 * 函数返回值
 * 有nil需求
+## 常见控制结构
+### defer
