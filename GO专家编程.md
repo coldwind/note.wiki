@@ -95,3 +95,35 @@ const (
     bit1, mask1 //const声明第1行，即iota==1, 表达式继承上面的语句
     _, _ //const声明第2行，即iota==2
 ```
+### string
+```
+type stringStruct struct {
+    str unsafe.Pointer
+    len int
+}
+```
+* str 首地址 len 长度
+* string在runtime包中就是stringStruct，对外呈现叫做string
+```
+// 转换函数
+func GetStringBySlice(s []byte) string {
+    return string(s)
+}
+```
+* byte数组转string和string转byte数组，都需要一次内存拷贝
+* 字符串拼接，需要进行两次遍历，第一次是获取长度，分配切片空间，第二次是将数据放入切片空间
+* 而字符串字面量存储位置是只读段，而不是堆或栈上，所以才有了string不可 修改的约定。
+#### 以下三种临时情形[]byte转string不会拷贝内存
+* map的key临时使用时：m[string(b)]
+* 字符串拼接时："abc" + string(b) + "efg"
+* 字符串比较时：string(b) == "abc"
+#### string和[]byte应用场景
+> string
+* 不需要nil的场景
+* string比较
+* 直观显示
+> []byte
+* 需要修改值
+* 需要切片操作
+* 函数返回值
+* 有nil需求
