@@ -73,3 +73,17 @@ type bmap struct {
 * 取哈希值低位与hmap.B取模确定bucket位置
 * 查找该key是否已经存在，如果存在则直接更新值
 * 如果没找到将key，将key插入
+
+### Tag
+```
+type Test struct {
+    P1 string `key1:"value1" key2:"value2"`
+}
+```
+* tag用于反射出tag值
+```
+p := Test{}
+st := reflect.TypeOf(p)
+field := st.Field(0)
+field.Tag.Get("key1")
+```
